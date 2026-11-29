@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --brand: #398dd1;
+  --brand-50: #eef6fc;
+  --brand-100: #d6e9f7;
+  --brand-600: #2c74b0;
+  --brand-700: #235d8d;
+  --brand-ink: #235d8d;
+  --hero: #398dd1;
+  --background: #ffffff;
+  --surface: #ffffff;
+  --foreground: #1e293b;
+  --muted: #475569;
+  --subtle: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --danger-bg: #fef2f2;
+  --danger-fg: #b91c1c;
+}
+
+/* Dark theme. The header keeps the brand blue so the logo still blends in. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-50: #15304d;
+  --brand-100: #1b3b5e;
+  --brand-600: #2c74b0;
+  --brand-700: #8cc6f2;
+  --hero: #10314f;
+  --background: #0b1724;
+  --surface: #12233a;
+  --foreground: #e6eef7;
+  --muted: #a9b9cc;
+  --subtle: #8195ab;
+  --line: #1f3550;
+  --line-strong: #2b4767;
+  --danger-bg: #3a1a1f;
+  --danger-fg: #fca5a5;
+}
+
+/* Same dark theme when JavaScript is unavailable and the device prefers dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --brand-50: #15304d;
+    --brand-100: #1b3b5e;
+    --brand-600: #2c74b0;
+    --brand-700: #8cc6f2;
+    --hero: #10314f;
+    --background: #0b1724;
+    --surface: #12233a;
+    --foreground: #e6eef7;
+    --muted: #a9b9cc;
+    --subtle: #8195ab;
+    --line: #1f3550;
+    --line-strong: #2b4767;
+    --danger-bg: #3a1a1f;
+    --danger-fg: #fca5a5;
+  }
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-ink: var(--brand-ink);
+  --color-hero: var(--hero);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-fg: var(--danger-fg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Typography for rendered Markdown in news posts */
+.prose-post {
+  line-height: 1.75;
+}
+.prose-post h2 {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.prose-post h3,
+.prose-post h4 {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.prose-post p,
+.prose-post ul,
+.prose-post ol,
+.prose-post blockquote,
+.prose-post img {
+  margin-top: 1rem;
+}
+.prose-post ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.prose-post ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.prose-post a {
+  color: var(--brand-700);
+  text-decoration: underline;
+}
+.prose-post blockquote {
+  border-left: 4px solid var(--brand);
+  padding-left: 1rem;
+  font-style: italic;
+}
+.prose-post code {
+  background: var(--brand-50);
+  border-radius: 4px;
+  padding: 0 0.25rem;
+}
+.prose-post img {
+  border-radius: 0.75rem;
+}
