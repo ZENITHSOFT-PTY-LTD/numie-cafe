@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-In Stripe (test mode), create products with an image and a default one-time price. The menu caches products for an hour.
+In Stripe (test mode), create products with an image and a default one-time price. Product and price changes appear on the site immediately via the Stripe webhook (see below), or within a few minutes without it.
 
 ## Staff orders screen
 
@@ -31,8 +31,8 @@ Setup:
 1. Fill in `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` in `.env` (see `.env.example`). Gmail / Google Workspace: `smtp.gmail.com`, port `587`, your address, and an [app password](https://support.google.com/accounts/answer/185833). Outlook / Microsoft 365: `smtp.office365.com`, port `587`.
 2. Set `NEXT_PUBLIC_SITE_URL` to the public site address so email links work.
 3. Confirmation emails come from a Stripe webhook:
-   - Local: install the [Stripe CLI](https://docs.stripe.com/stripe-cli) and run `stripe listen --forward-to localhost:3000/api/stripe/webhook`; put the `whsec_…` it prints into `STRIPE_WEBHOOK_SECRET`.
-   - Production: Stripe Dashboard → Developers → Webhooks → add endpoint `https://<your-site>/api/stripe/webhook` with events `checkout.session.completed` and `checkout.session.async_payment_succeeded`, then copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+   - Local: install the [Stripe CLI](https://docs.stripe.com/stripe-cli) and run `stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded,product.created,product.updated,product.deleted,price.created,price.updated,price.deleted --forward-to localhost:3000/api/stripe/webhook`; put the `whsec_…` it prints into `STRIPE_WEBHOOK_SECRET`.
+   - Production: Stripe Dashboard → Developers → Webhooks → add endpoint `https://<your-site>/api/stripe/webhook` with events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `product.created`, `product.updated`, `product.deleted`, `price.created`, `price.updated` and `price.deleted`, then copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
 4. Stripe's own receipt email (Dashboard → Settings → Customer emails) is optional on top of these.
 
 ## Customizing

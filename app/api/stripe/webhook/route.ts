@@ -1,6 +1,17 @@
 import type Stripe from "stripe";
+import { revalidateTag } from "next/cache";
+import { PRODUCTS_TAG } from "@/lib/products";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
 import { sendOrderEmail } from "@/lib/order-notify";
+
+const MENU_EVENTS = new Set<string>([
+  "product.created",
+  "product.updated",
+  "product.deleted",
+  "price.created",
+  "price.updated",
+  "price.deleted",
+]);
 
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -15,6 +26,10 @@ export async function POST(request: Request) {
     event = getStripe().webhooks.constructEvent(body, signature ?? "", secret);
   } catch {
     return new Response("Invalid signature", { status: 400 });
+  }
+
+  if (MENU_EVENTS.has(event.type)) {
+    revalidateTag(PRODUCTS_TAG, { expire: 0 });
   }
 
   if (

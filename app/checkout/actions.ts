@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
-import { getProducts } from "@/lib/products";
+import { fetchProducts } from "@/lib/products";
 import { formatDate, formatTime, storeNow, validateFulfillment, type Fulfillment } from "@/lib/fulfillment";
 
 export type CheckoutState = { error: string | null };
@@ -35,7 +35,7 @@ export async function createCheckoutSession(
     return { error: "Your cart is empty." };
   }
 
-  const products = await getProducts();
+  const products = await fetchProducts();
   const byPrice = new Map(products.map((p) => [p.priceId, p]));
   const lineItems: { price: string; quantity: number }[] = [];
   for (const entry of raw) {

@@ -13,12 +13,21 @@ export type Product = {
   currency: string;
 };
 
-/** Active Stripe products that have a one-time default price. */
+export const PRODUCTS_TAG = "products";
+
+/**
+ * Menu shown on the site. Cached, and refreshed instantly by the Stripe webhook
+ * when products or prices change (see app/api/stripe/webhook/route.ts).
+ */
 export async function getProducts(): Promise<Product[]> {
   "use cache";
-  cacheLife("hours");
-  cacheTag("products");
+  cacheLife("minutes");
+  cacheTag(PRODUCTS_TAG);
+  return fetchProducts();
+}
 
+/** Active Stripe products that have a one-time default price, straight from Stripe (uncached). */
+export async function fetchProducts(): Promise<Product[]> {
   if (!isStripeConfigured()) return [];
 
   const stripe = getStripe();
