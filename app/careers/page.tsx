@@ -13,10 +13,10 @@ export default async function CareersPage() {
 
   return (
     <>
-      <section className="bg-hero text-white">
+      <section className="border-b border-line bg-hero">
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Join the team</h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/90">
+          <h1 className="text-4xl font-bold tracking-tight text-brand-ink sm:text-5xl">Join the team</h1>
+          <p className="mt-4 max-w-2xl text-lg text-muted">
             We&apos;re always keen to meet friendly, hard-working people who love great coffee and
             hospitality. See our open positions below.
           </p>

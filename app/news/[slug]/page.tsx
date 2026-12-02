@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArticleSkeleton } from "@/components/ArticleSkeleton";
 import { getPost, getPosts } from "@/lib/news";
-import { formatDate } from "@/lib/fulfillment";
+import { formatDate } from "@/lib/format";
 import { Markdown } from "@/lib/markdown";
 
 export async function generateStaticParams() {

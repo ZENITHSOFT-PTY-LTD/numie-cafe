@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { cacheLife } from "next/cache";
 import { store } from "@/config/store";
-import { formatDate } from "./fulfillment";
+import { formatDate } from "./format";
 
 /** Parses simple `key: value` frontmatter between `---` lines. */
 export function parseFrontmatter(raw: string) {
@@ -12,7 +12,7 @@ export function parseFrontmatter(raw: string) {
   const data: Record<string, string> = {};
   for (const line of match[1].split(/\r?\n/)) {
     const i = line.indexOf(":");
-    if (i === -1) continue;
+    if (i === -1 || line.trimStart().startsWith("#")) continue;
     const key = line.slice(0, i).trim();
     const value = line
       .slice(i + 1)
@@ -39,7 +39,7 @@ const POLICY_DIR = path.join(process.cwd(), "content", "policies");
 
 /** Values that can be used as {{token}} in policy Markdown. */
 function policyTokens(): Record<string, string> {
-  const { contact, policies, catering } = store;
+  const { contact, policies } = store;
   const contactLine =
     [contact.phone && `phone us on ${contact.phone}`, contact.email && `email ${contact.email}`]
       .filter(Boolean)
@@ -54,11 +54,6 @@ function policyTokens(): Record<string, string> {
     email: contact.email || "our in-store contact",
     contact: contactLine,
     instagram: store.social.instagram,
-    leadDays: String(catering.leadDays),
-    fullRefundHours: String(policies.catering.fullRefundHours),
-    partialRefundHours: String(policies.catering.partialRefundHours),
-    partialRefundPercent: String(policies.catering.partialRefundPercent),
-    pickupHoldMinutes: String(policies.pickupHoldMinutes),
     updated: formatDate(policies.updated),
   };
 }

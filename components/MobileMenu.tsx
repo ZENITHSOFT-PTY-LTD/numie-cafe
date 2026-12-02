@@ -5,11 +5,9 @@ import { useEffect, useState } from "react";
 
 export function MobileMenu({
   links,
-  extraLinks,
   extras,
 }: {
   links: { href: string; label: string }[];
-  extraLinks?: React.ReactNode;
   extras: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -52,7 +50,6 @@ export function MobileMenu({
                 {l.label}
               </Link>
             ))}
-            {extraLinks}
             <div className="mt-1 flex items-center gap-2 border-t border-white/15 px-1 pt-2">{extras}</div>
           </nav>
         </div>

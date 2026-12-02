@@ -9,7 +9,7 @@ export default function MenuPage() {
     <div className="mx-auto max-w-6xl px-4 py-12">
       <h1 className="text-4xl font-bold">Menu</h1>
       <p className="mt-2 text-muted">
-        Add items to your cart, then choose same-day pickup or catering at checkout.
+        Freshly made in store. Ask our team about allergens and dietary options.
       </p>
       <div className="mt-10">
         <Suspense fallback={<ProductGridSkeleton />}>

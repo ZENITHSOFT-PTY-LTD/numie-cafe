@@ -1,54 +1,50 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
-import type Stripe from "stripe";
-import { getStripe, isStripeConfigured } from "@/lib/stripe";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { cacheLife } from "next/cache";
+import { parseFrontmatter } from "./content";
 
 export type Product = {
-  id: string;
+  slug: string;
   name: string;
-  description: string | null;
+  description: string;
+  /** Path under public/, e.g. "/menu/latte.png" */
   image: string | null;
-  priceId: string;
-  unitAmount: number;
-  currency: string;
+  /** Price in dollars, or null if no price is set */
+  price: number | null;
+  order: number;
 };
 
-export const PRODUCTS_TAG = "products";
+const MENU_DIR = path.join(process.cwd(), "content", "menu");
 
 /**
- * Menu shown on the site. Cached, and refreshed instantly by the Stripe webhook
- * when products or prices change (see app/api/stripe/webhook/route.ts).
+ * Menu items, in display order. Add an item by copying content/menu/_template.md
+ * and putting its image in public/menu/. Files starting with "_" and items with
+ * `hidden: true` are skipped.
  */
 export async function getProducts(): Promise<Product[]> {
   "use cache";
-  cacheLife("minutes");
-  cacheTag(PRODUCTS_TAG);
-  return fetchProducts();
-}
+  cacheLife("hours");
 
-/** Active Stripe products that have a one-time default price, straight from Stripe (uncached). */
-export async function fetchProducts(): Promise<Product[]> {
-  if (!isStripeConfigured()) return [];
-
-  const stripe = getStripe();
-  const products: Product[] = [];
-  for await (const p of stripe.products.list({
-    active: true,
-    limit: 100,
-    expand: ["data.default_price"],
-  })) {
-    const price = p.default_price as Stripe.Price | null;
-    if (!price || typeof price === "string" || !price.active) continue;
-    if (price.type !== "one_time" || price.unit_amount == null) continue;
-    products.push({
-      id: p.id,
-      name: p.name,
-      description: p.description ?? null,
-      image: p.images[0] ?? null,
-      priceId: price.id,
-      unitAmount: price.unit_amount,
-      currency: price.currency,
-    });
-  }
-  return products;
+  const files = (await readdir(MENU_DIR)).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
+  const products = await Promise.all(
+    files.map(async (file) => {
+      const raw = await readFile(path.join(MENU_DIR, file), "utf8");
+      const { data, body } = parseFrontmatter(raw);
+      if (data.hidden?.toLowerCase() === "true") return null;
+      const slug = file.replace(/\.md$/, "");
+      const price = data.price ? Number(data.price.replace(/^\$/, "")) : NaN;
+      return {
+        slug,
+        name: data.name || slug,
+        description: body.trim().replace(/\s+/g, " "),
+        image: data.image || null,
+        price: Number.isFinite(price) ? price : null,
+        order: Number(data.order ?? 99),
+      } satisfies Product;
+    }),
+  );
+  return products
+    .filter((p): p is Product => p !== null)
+    .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 }

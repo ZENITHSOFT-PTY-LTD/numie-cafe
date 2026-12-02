@@ -21,9 +21,8 @@ Although we take care when preparing food, we **can't guarantee that any item is
 
 # Tell us about allergies
 
-- When ordering online, please list any allergies or dietary requirements in the **order notes**.
-- For pickup, please also remind our staff when you collect your order.
-- For catering, include the number of guests with each dietary requirement. We'll contact you to discuss options.
+- Please tell our staff about any allergies or dietary requirements every time you order.
+- For larger or group orders, let us know the number of guests with each dietary requirement and we'll discuss options with you.
 
 If you're unsure whether an item is suitable, please {{contact}} before ordering. If you have a severe allergy, please talk to us before ordering.
 

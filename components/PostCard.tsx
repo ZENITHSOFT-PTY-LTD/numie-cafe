@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Post } from "@/lib/news";
-import { formatDate } from "@/lib/fulfillment";
+import { formatDate } from "@/lib/format";
 
 export function PostCard({ post }: { post: Post }) {
   return (

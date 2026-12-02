@@ -10,7 +10,7 @@ export default async function PoliciesPage() {
     <div className="mx-auto max-w-4xl px-4 py-12">
       <h1 className="text-4xl font-bold">Policies</h1>
       <p className="mt-2 text-muted">
-        How we handle orders, refunds, your privacy and dietary needs.
+        Dietary information and accessibility.
       </p>
       <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {policies.map((p) => (

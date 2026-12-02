@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getJob, getJobs, type Job } from "@/lib/content";
-import { formatDate } from "@/lib/fulfillment";
+import { formatDate } from "@/lib/format";
 import { Markdown } from "@/lib/markdown";
 import { store } from "@/config/store";
 

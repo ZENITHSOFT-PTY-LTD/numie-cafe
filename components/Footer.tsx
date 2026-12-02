@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { DAYS, store } from "@/config/store";
-import { formatTime } from "@/lib/fulfillment";
+import { formatTime } from "@/lib/format";
 import { InstagramLink } from "./InstagramLink";
 
 export function Footer() {
   const { contact } = store;
+  const mapQuery = encodeURIComponent(`Numie Cafe, ${contact.address}`);
   return (
-    <footer className="mt-auto bg-hero text-white">
+    <footer className="mt-auto bg-footer text-white">
       <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-4 py-10 text-sm sm:grid-cols-3">
         <div>
           <p className="text-lg font-bold tracking-wide">NUMIE CAFE</p>
@@ -15,7 +16,7 @@ export function Footer() {
           <p className="text-white/85">{contact.address}</p>
           <a
             className="mt-2 inline-block text-white/85 underline hover:text-white"
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Numie Cafe, ${contact.address}`)}`}
+            href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -43,9 +44,14 @@ export function Footer() {
           </table>
         </div>
         <div>
-          <p className="font-semibold">Order ahead</p>
-          <p className="mt-2 text-white/85">Same-day pickup during opening hours.</p>
-          <p className="text-white/85">Catering: order {store.catering.leadDays}+ days ahead.</p>
+          <p className="font-semibold">Find us</p>
+          <iframe
+            src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+            title={`Map showing Numie Cafe at ${contact.address}`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="mt-2 h-48 w-full rounded-xl border-0"
+          />
           {(contact.phone || contact.email) && (
             <>
               <p className="mt-4 font-semibold">Contact</p>
@@ -67,7 +73,7 @@ export function Footer() {
           )}
         </div>
       </div>
-      <div className="border-t border-white/20">
+      <div className="bg-footer-bottom">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <CopyrightYear /> {store.legalName}
@@ -87,12 +93,7 @@ export function Footer() {
 }
 
 const policyLinks = [
-  { href: "/orders", label: "My orders" },
   { href: "/careers", label: "Careers" },
-  { href: "/policies/terms", label: "Terms" },
-  { href: "/policies/refunds", label: "Refunds" },
-  { href: "/policies/privacy", label: "Privacy" },
-  { href: "/policies/cookies", label: "Cookies" },
   { href: "/policies/allergens", label: "Allergens" },
   { href: "/policies/accessibility", label: "Accessibility" },
 ];

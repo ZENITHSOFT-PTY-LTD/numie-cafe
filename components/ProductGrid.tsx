@@ -1,17 +1,7 @@
 import { getProducts } from "@/lib/products";
-import { isStripeConfigured } from "@/lib/stripe";
 import { ProductCard } from "./ProductCard";
 
 export async function ProductGrid({ limit }: { limit?: number }) {
-  if (!isStripeConfigured()) {
-    return (
-      <p className="rounded-xl border border-dashed border-brand p-6 text-center text-muted">
-        The menu isn&apos;t connected yet. Add <code>STRIPE_SECRET_KEY</code> to{" "}
-        <code>.env.local</code> to load products from Stripe.
-      </p>
-    );
-  }
-
   const products = await getProducts();
   const shown = limit ? products.slice(0, limit) : products;
 
@@ -22,7 +12,7 @@ export async function ProductGrid({ limit }: { limit?: number }) {
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {shown.map((p) => (
-        <ProductCard key={p.id} product={p} />
+        <ProductCard key={p.slug} product={p} />
       ))}
     </div>
   );

@@ -8,7 +8,9 @@
   --brand-600: #2c74b0;
   --brand-700: #235d8d;
   --brand-ink: #235d8d;
-  --hero: #398dd1;
+  --hero: #eef6fc;
+  --footer: #398dd1;
+  --footer-bottom: #2c74b0;
   --background: #ffffff;
   --surface: #ffffff;
   --foreground: #1e293b;
@@ -20,46 +22,6 @@
   --danger-fg: #b91c1c;
 }
 
-/* Dark theme. The header keeps the brand blue so the logo still blends in. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --brand-50: #15304d;
-  --brand-100: #1b3b5e;
-  --brand-600: #2c74b0;
-  --brand-700: #8cc6f2;
-  --hero: #10314f;
-  --background: #0b1724;
-  --surface: #12233a;
-  --foreground: #e6eef7;
-  --muted: #a9b9cc;
-  --subtle: #8195ab;
-  --line: #1f3550;
-  --line-strong: #2b4767;
-  --danger-bg: #3a1a1f;
-  --danger-fg: #fca5a5;
-}
-
-/* Same dark theme when JavaScript is unavailable and the device prefers dark. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --brand-50: #15304d;
-    --brand-100: #1b3b5e;
-    --brand-600: #2c74b0;
-    --brand-700: #8cc6f2;
-    --hero: #10314f;
-    --background: #0b1724;
-    --surface: #12233a;
-    --foreground: #e6eef7;
-    --muted: #a9b9cc;
-    --subtle: #8195ab;
-    --line: #1f3550;
-    --line-strong: #2b4767;
-    --danger-bg: #3a1a1f;
-    --danger-fg: #fca5a5;
-  }
-}
-
 @theme inline {
   --color-brand: var(--brand);
   --color-brand-50: var(--brand-50);
@@ -68,6 +30,8 @@
   --color-brand-700: var(--brand-700);
   --color-brand-ink: var(--brand-ink);
   --color-hero: var(--hero);
+  --color-footer: var(--footer);
+  --color-footer-bottom: var(--footer-bottom);
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);

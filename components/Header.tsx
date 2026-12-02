@@ -1,10 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { CartButton } from "./cart/CartButton";
 import { InstagramLink } from "./InstagramLink";
-import { ThemeToggle } from "./ThemeToggle";
 import { MobileMenu } from "./MobileMenu";
-import { OrdersNavLink } from "./OrdersNavLink";
 
 const nav = [
   { href: "/menu", label: "Menu" },
@@ -29,22 +26,15 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <OrdersNavLink className="rounded-full px-3 py-2 text-sm font-medium hover:bg-white/15" />
           <InstagramLink className="rounded-full p-2 hover:bg-white/15" />
-          <ThemeToggle />
         </nav>
         <div className="flex items-center gap-1">
-          <CartButton />
           <MobileMenu
             links={nav}
-            extraLinks={
-              <OrdersNavLink className="rounded-lg px-3 py-3 text-base font-medium hover:bg-white/15" />
-            }
             extras={
               <>
                 <InstagramLink showLabel className="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-white/15" />
                 <span className="ml-auto" />
-                <ThemeToggle />
               </>
             }
           />
