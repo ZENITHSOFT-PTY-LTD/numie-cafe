@@ -2,7 +2,14 @@ import Image from "next/image";
 import type { Product } from "@/lib/products";
 import { formatPrice } from "@/lib/format";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
+}: {
+  product: Product;
+  /** Rendered image widths, so the browser downloads a suitably sized image */
+  sizes?: string;
+}) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
       <div className="relative aspect-[4/3] bg-brand-50">
@@ -11,7 +18,7 @@ export function ProductCard({ product }: { product: Product }) {
             src={product.image}
             alt={product.name}
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes={sizes}
             className="object-cover"
           />
         ) : (

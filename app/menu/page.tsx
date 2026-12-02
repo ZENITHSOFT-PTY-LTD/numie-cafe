@@ -12,8 +12,8 @@ export default function MenuPage() {
         Freshly made in store. Ask our team about allergens and dietary options.
       </p>
       <div className="mt-10">
-        <Suspense fallback={<ProductGridSkeleton />}>
-          <ProductGrid />
+        <Suspense fallback={<ProductGridSkeleton columns={2} />}>
+          <ProductGrid columns={2} />
         </Suspense>
       </div>
     </div>
