@@ -1,8 +1,8 @@
 ---
 name: Latte
-price: 7.50
-image: /menu/latte.png
-order: 1
+price: 5.60
+category: Hot Drinks
+order: 40
 ---
 
 Rich and velvety espresso-style coffee drink.

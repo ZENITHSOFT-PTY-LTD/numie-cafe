@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ProductGrid, ProductGridSkeleton } from "@/components/ProductGrid";
+import { MenuSections, MenuSectionsSkeleton } from "@/components/MenuSections";
 
 export const metadata: Metadata = { title: "Menu" };
 
@@ -12,8 +12,8 @@ export default function MenuPage() {
         Freshly made in store. Ask our team about allergens and dietary options.
       </p>
       <div className="mt-10">
-        <Suspense fallback={<ProductGridSkeleton columns={2} />}>
-          <ProductGrid columns={2} />
+        <Suspense fallback={<MenuSectionsSkeleton />}>
+          <MenuSections />
         </Suspense>
       </div>
     </div>

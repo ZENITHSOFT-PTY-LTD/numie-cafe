@@ -5,6 +5,7 @@ import { MobileMenu } from "./MobileMenu";
 
 const nav = [
   { href: "/menu", label: "Menu" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/news", label: "News" },
   { href: "/careers", label: "Careers" },
 ];

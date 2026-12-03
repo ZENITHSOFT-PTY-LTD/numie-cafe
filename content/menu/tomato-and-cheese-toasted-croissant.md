@@ -1,8 +1,8 @@
 ---
-name: Tomato and Cheese Toasted Croissant
-price: 14.00
-image: /menu/tomato-and-cheese-toasted-croissant.png
-order: 3
+name: Tomato & Cheese Croissant
+price: 10.50
+category: Quick Bites
+order: 13
 ---
 
 Flaky, buttery pastry.

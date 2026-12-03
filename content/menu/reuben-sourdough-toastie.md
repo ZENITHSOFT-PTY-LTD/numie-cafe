@@ -1,8 +1,9 @@
 ---
-name: The Reuben Sourdough Toastie
-price: 21.00
-image: /menu/reuben-sourdough-toastie.jpg
-order: 4
+name: The Reuben
+price: 16.00
+category: Sourdough Toasties
+order: 27
+featured: true
 ---
 
-Packed with Swiss and American cheese, layered with pastrami, tangy sauerkraut, dijon mustard, Russian dressing and pickles on house made sourdough.
+A New York-style classic, packed with Swiss and American cheese, layered with pastrami, tangy sauerkraut, Dijon mustard, Russian dressing, and pickles.

@@ -9,14 +9,19 @@ const GRID: Record<Columns, string> = {
   3: "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3",
 };
 
-// Image widths for each layout, so the browser picks a suitably sized image.
-const SIZES: Record<Columns, string> = {
-  2: "(min-width: 1152px) 552px, (min-width: 640px) 50vw, 100vw",
-  3: "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
-};
-
-export async function ProductGrid({ limit, columns = 3 }: { limit?: number; columns?: Columns }) {
-  const products = await getProducts();
+export async function ProductGrid({
+  limit,
+  columns = 3,
+  featured = false,
+}: {
+  limit?: number;
+  columns?: Columns;
+  /** Only items marked `featured: true`. Falls back to the first items on the menu if none are. */
+  featured?: boolean;
+}) {
+  const all = await getProducts();
+  const picked = featured ? all.filter((p) => p.featured) : all;
+  const products = picked.length > 0 ? picked : all;
   const shown = limit ? products.slice(0, limit) : products;
 
   if (shown.length === 0) {
@@ -26,7 +31,7 @@ export async function ProductGrid({ limit, columns = 3 }: { limit?: number; colu
   return (
     <div className={GRID[columns]}>
       {shown.map((p) => (
-        <ProductCard key={p.slug} product={p} sizes={SIZES[columns]} />
+        <ProductCard key={p.slug} product={p} />
       ))}
     </div>
   );
@@ -36,7 +41,7 @@ export function ProductGridSkeleton({ count = 6, columns = 3 }: { count?: number
   return (
     <div className={GRID[columns]} aria-busy>
       {Array.from({ length: count }, (_, i) => (
-        <div key={i} className="h-80 animate-pulse rounded-2xl bg-brand-50" />
+        <div key={i} className="h-32 animate-pulse rounded-2xl bg-brand-50" />
       ))}
     </div>
   );
