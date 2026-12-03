@@ -37,7 +37,9 @@ export default async function Home() {
             width={2400}
             height={1920}
             sizes="(min-width: 1152px) 552px, (min-width: 1024px) 50vw, 100vw"
-            preload
+            loading="eager"
+            fetchPriority="high"
+            quality={60}
             className="h-auto w-full rounded-2xl shadow-sm"
           />
         </div>
