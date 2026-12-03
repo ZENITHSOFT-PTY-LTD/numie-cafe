@@ -15,6 +15,11 @@ export const DAYS = [
 
 export const store = {
   name: "Numie Cafe",
+  /**
+   * The live site address, used for search engines (sitemap, robots.txt) and
+   * link previews. Change this when the site moves to its own domain.
+   */
+  siteUrl: "https://numie-cafe.vercel.app",
   /** Legal business name and ABN shown in the footer and policies. */
   legalName: "Numie Cafe",
   abn: "27 657 847 106",

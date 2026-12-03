@@ -51,3 +51,17 @@ Smooth espresso with velvety steamed milk.
 | News posts | Add `content/news/<slug>.md` with `title`, `date` (YYYY-MM-DD), `excerpt` and optional `cover` frontmatter |
 
 > The policy pages are templates written for a small South Australian cafe. Have them reviewed before relying on them.
+
+## Deploying
+
+The site is hosted on [Vercel](https://vercel.com) at https://numie-cafe.vercel.app and needs no environment variables.
+
+- **Production:** every push to `main` deploys the live site automatically.
+- **Previews:** pushing any other branch (or opening a pull request) gets its own preview URL, so changes can be checked before they go live.
+- **Visitor stats:** the site includes Vercel Analytics and Speed Insights. Turn them on once in the Vercel project, under the **Analytics** and **Speed Insights** tabs.
+- **Search engines and link previews:** `/sitemap.xml`, `/robots.txt` and the share image (`app/opengraph-image.jpg`) are generated from the site's content.
+
+### Moving to your own domain
+
+1. In Vercel, open the project's **Settings → Domains** and add the domain. Follow the DNS steps it shows.
+2. Change `siteUrl` in `config/store.ts` to the new address, then push.
