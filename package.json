@@ -10,7 +10,10 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+<<<<<<< HEAD
     "@vercel/speed-insights": "^2.1.1",
+=======
+>>>>>>> db4eec6 (Add Analytics for Vercel)
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

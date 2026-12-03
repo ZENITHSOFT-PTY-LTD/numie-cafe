@@ -4,7 +4,11 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+<<<<<<< HEAD
 import { store } from "@/config/store";
+=======
+import { Analytics } from "@vercel/analytics/next";
+>>>>>>> db4eec6 (Add Analytics for Vercel)
 import "./globals.css";
 
 const geistSans = Geist({
@@ -45,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
+        <Analytics />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
